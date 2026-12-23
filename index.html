@@ -126,7 +126,7 @@ herkenning.onerror = function(event) {
 };
     herkenning.start();
 }
-   function antwoord(tekst) {
+   function antwoord(tekst, doorgaan=true) {
     let bericht = new SpeechSynthesisUtterance(tekst);
 
     bericht.lang = "nl-NL";
@@ -134,11 +134,23 @@ herkenning.onerror = function(event) {
     bericht.pitch = 0.8;
 
     bericht.onend = function() {
+    if (doorgaan) {
+        luisteren();
+    }
+};
     luisteren();
 };
     speechSynthesis.speak(bericht);
-}
+
     function reageren(tekst) {
+        if (tekst.includes("stop met luisteren") ||
+    tekst.includes("stand-by") ||
+    tekst.includes("standby")) {
+
+    antwoord("Uiteraard, Linda. Ik sta stand-by.", false);
+
+    return;
+}
     tekst = tekst.toLowerCase();
 
     if (tekst.includes("hoi") || tekst.includes("hallo") || tekst.includes("goedemorgen") || tekst.includes("goedemiddag") || tekst.includes("goedeavond"))  {
