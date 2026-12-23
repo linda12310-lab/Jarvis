@@ -143,6 +143,8 @@ herkenning.onerror = function(event) {
     speechSynthesis.speak(bericht);
 
     function reageren(tekst) {
+    tekst = tekst.toLowerCase();
+
         if (tekst.includes("stop met luisteren") ||
     tekst.includes("stand-by") ||
     tekst.includes("standby")) {
@@ -151,7 +153,6 @@ herkenning.onerror = function(event) {
 
     return;
 }
-    tekst = tekst.toLowerCase();
 
     if (tekst.includes("hoi") || tekst.includes("hallo") || tekst.includes("goedemorgen") || tekst.includes("goedemiddag") || tekst.includes("goedeavond"))  {
         antwoord("Hallo, Linda.");
