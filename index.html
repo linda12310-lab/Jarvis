@@ -1,0 +1,175 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>J.A.R.V.I.S. V1.0</title>
+
+    <style>
+        body {
+            background-color: #050b14;
+            color: #bf80ff;
+            font-family: Arial;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .cirkel {
+            width: 195px;
+            height: 195px;
+            border: 4px solid #bf80ff;
+            border-radius: 50%;
+            margin: 30px auto;
+            box-shadow: 0 0 15px #bf80ff;
+            border-top-color: transparent;
+            animation: draaien 1.5s linear infinite;
+        }
+
+        @keyframes draaien {
+            from {
+                transform: rotate(360deg);
+            }
+            to {
+                transform: rotate(0deg);
+            }
+        }
+
+        button {
+            background-color: transparent;
+            color: #bf80ff;
+            border: 2px solid #bf80ff;
+            border-radius: 10px;
+            padding: 12px 25px;
+            font-size: 18px;
+            cursor: pointer;
+            box-shadow: 0 0 15px #bf80ff;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>T.O.B.Y. V1.0</h1>
+
+    <div class="cirkel"></div>
+
+    <p>Alle systemen operationeel.</p>
+
+    <p>Goedendag, mevrouw Linda waarmee kan ik u helpen?</p>
+
+    <p>Schoolmodus beschikbaar</p>
+
+    <button onclick="praten()">Start gesprek</button>
+
+    <button onclick="toonStemmen()">Bekijk stemmen</button>
+    <button onclick="luisteren()">Luisteren</button>
+
+<p id="gehoord">JARVIS wacht op instructies.</p>
+
+    <select id="stemKeuze"></select>
+
+    <script>
+        function praten() {
+            let bericht = new SpeechSynthesisUtterance(
+                "Hello, miss Linda. How can I help you today?"
+            );
+
+            bericht.lang = "en-GB";
+            bericht.rate = 1.0;
+            bericht.pitch = 1.0;
+
+            let gekozenStem = document.getElementById("stemKeuze").value;
+
+            bericht.voice = speechSynthesis.getVoices().find(
+                stem => stem.name === gekozenStem
+            ) || null;
+
+            alert(bericht.voice?.name || "Standaardstem");
+
+            speechSynthesis.speak(bericht);
+        }
+
+        function toonStemmen() {
+            let stemmen = speechSynthesis.getVoices().filter(
+                stem => stem.lang === "en-GB"
+            );
+
+            let menu = document.getElementById("stemKeuze");
+            menu.innerHTML = "";
+
+            stemmen.forEach(stem => {
+                let optie = document.createElement("option");
+                optie.textContent = stem.name;
+                optie.value = stem.name;
+                menu.appendChild(optie);
+            });
+        }
+    function luisteren() {
+    let herkenning = new webkitSpeechRecognition();
+
+    herkenning.lang = "nl-NL";
+    herkenning.onstart = function() {
+    document.getElementById("gehoord").textContent =
+        "JARVIS luistert...";
+};
+
+    herkenning.onresult = function(event) {
+    let tekst = event.results[0][0].transcript;
+
+    document.getElementById("gehoord").textContent = tekst;
+
+    reageren(tekst);
+};
+
+herkenning.onerror = function(event) {
+    document.getElementById("gehoord").textContent =
+        "Fout: " + event.error;
+};
+    herkenning.start();
+}
+   function antwoord(tekst) {
+    let bericht = new SpeechSynthesisUtterance(tekst);
+
+    bericht.lang = "nl-NL";
+    bericht.rate = 1.0;
+    bericht.pitch = 0.8;
+
+    bericht.onend = function() {
+    luisteren();
+};
+    speechSynthesis.speak(bericht);
+}
+    function reageren(tekst) {
+    tekst = tekst.toLowerCase();
+
+    if (tekst.includes("hoi") || tekst.includes("hallo") || tekst.includes("goedemorgen") || tekst.includes("goedemiddag") || tekst.includes("goedeavond"))  {
+        antwoord("Hallo, Linda.");
+    }
+    else if (tekst.includes("helpen met school") || tekst.includes("hulp nodig")) {
+    antwoord("Natuurlijk. Met welk vak heeft u hulp nodig?");
+    }
+    else if (tekst.includes("hoe gaat het")) {
+    antwoord("Uitstekend, mevrouw Linda. Alle systemen functioneren naar behoren.");
+    }
+    else if (tekst.includes("thuis")) {
+        antwoord("Welkom thuis, Linda");
+    } 
+    else if (tekst.includes("vandaag een toets")) {
+        antwoord("Hoe ging het?");
+    }
+    else if (tekst.includes("best prima")) {
+        antwoord("Ja, dankzij mij");
+    }
+    else if (tekst.includes("slecht")) {
+        antwoord("Volgende keer beter");
+}
+else {
+        antwoord("Sorry, dat begrijp ik nog niet.");
+    }
+}
+    </script>
+
+</body>
+</html>
+
+
+
